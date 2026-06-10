@@ -1,6 +1,6 @@
-import { useContext, useState } from "react"
+import { useState } from "react"
 import { useForm } from "react-hook-form"
-import { AuthContext } from "../context/AuthContext"
+import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
 
 export const AuthPage = () => {
@@ -8,7 +8,7 @@ export const AuthPage = () => {
     const [mode, setMode] = useState('signin')
     const [error, setError] = useState(null)
     const { register, handleSubmit, formState: { errors } } = useForm()
-    const { signup, login, user } = useContext(AuthContext)
+    const { signup, login } = useAuth()
 
     const switchMode = () => {
         setMode(mode === 'signin' ? 'signup' : 'signin')
@@ -34,7 +34,6 @@ export const AuthPage = () => {
             <div className="container">
                 <div className="auth-container">
                     <h1 className="page-title">{mode === 'signin' ? 'Sign In' : 'Sign Up'}</h1>
-                    {user && <p className="text-success">Welcome, {user.email}</p>}
                     <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
                         {error && <p className="error-message">{error}</p>}
                         <div className="form-group">
